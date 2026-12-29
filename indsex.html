@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأيوبي للبلح والعجوة الفاخر - السويس</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --primary: #5c3419;
+      --primary-dark: #3e210e;
+      --accent: #c58b2a;
+      --text: #24160c;
+      --muted: #6e5a4b;
+      --border: #eadfce;
+      --whatsapp: #1fa855;
+      --call: #2b4c7e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 28px 18px 34px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffe7b8;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #f4e8d8;
+      max-width: 620px;
+      margin: 0 auto 18px;
+      font-size: 0.98rem;
+    }
+
+    .price-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 8px 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: -18px auto 40px;
+      padding: 0 16px;
+    }
+
+    .info-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(62, 33, 14, 0.06);
+      font-size: 0.92rem;
+    }
+
+    .info-bar span strong {
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(62, 33, 14, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(62, 33, 14, 0.11);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #efe6d8;
+    }
+
+    .card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .card-price {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: #fff;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+    }
+
+    .btn-call {
+      background: var(--call);
+    }
+
+    .order-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(62, 33, 14, 0.06);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--primary-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d8c8b2;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 14px 32px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">السويس • جودة مختارة يومياً</div>
+    <h1>الأيوبي للبلح والعجوة الفاخر - السويس</h1>
+    <p>بلح رطب طازج وعجوة فاخرة مختارة بعناية — اطلب مباشرة عبر واتساب أو اتصال هاتفي</p>
+    <div class="price-pill">سعر موحد: 60 جنيه</div>
+  </header>
+
+  <main class="container">
+    <div class="info-bar">
+      <span><strong>الفرع:</strong> السويس</span>
+      <span><strong>الهاتف / واتساب:</strong> <a href="tel:01110884035" style="color:inherit;text-decoration:none;font-weight:700;">01110884035</a></span>
+      <span><strong>السعر:</strong> 60 جنيه</span>
+    </div>
+
+    <h2 class="section-title">المنتجات والصور المتاحة</h2>
+    <div class="grid">
+      <article class="card">
+        <img src="FB_IMG_1798516690958.jpg" alt="بلح رطب فاخر في اليد" />
+        <div class="card-body">
+          <h3 class="card-title">بلح رطب فاخر (فرز أول)</h3>
+          <p class="card-desc">حبات بلح رطب ناضجة ولينة بطعم طبيعي مميز.</p>
+          <div class="card-price">60 جنيه</div>
+          <div class="actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201110884035?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%84%D8%AD%20%D8%B1%D8%B7%D8%A8%20%D9%81%D8%A7%D8%AE%D8%B1%20(%D8%A7%D9%84%D8%A3%D9%8A%D9%88%D8%A8%D9%8A%20-%20%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3)%20-%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%2060%20%D8%AC%D9%86%D9%8A%D9%87">طلب واتساب</a>
+            <a class="btn btn-call" href="tel:01110884035">اتصال</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="FB_IMG_1798516712189.jpg" alt="بلح الأيوبي الفاخر" />
+        <div class="card-body">
+          <h3 class="card-title">بلح رطب طازج</h3>
+          <p class="card-desc">اختيار ممتاز للضيافة والاستخدام اليومي في السويس.</p>
+          <div class="card-price">60 جنيه</div>
+          <div class="actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201110884035?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%84%D8%AD%20%D8%B1%D8%B7%D8%A8%20%D8%B7%D8%A7%D8%B2%D8%AC%20(%D8%A7%D9%84%D8%A3%D9%8A%D9%88%D8%A8%D9%8A%20-%20%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3)%20-%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%2060%20%D8%AC%D9%86%D9%8A%D9%87">طلب واتساب</a>
+            <a class="btn btn-call" href="tel:01110884035">اتصال</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="FB_IMG_1798516785579.jpg" alt="بلح رطب لامع" />
+        <div class="card-body">
+          <h3 class="card-title">بلح رطب مختار</h3>
+          <p class="card-desc">قوام طري وحلاوة موزونة مناسبة لكل الأسرة.</p>
+          <div class="card-price">60 جنيه</div>
+          <div class="actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201110884035?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%84%D8%AD%20%D8%B1%D8%B7%D8%A8%20%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%20(%D8%A7%D9%84%D8%A3%D9%8A%D9%88%D8%A8%D9%8A%20-%20%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3)%20-%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%2060%20%D8%AC%D9%86%D9%8A%D9%87">طلب واتساب</a>
+            <a class="btn btn-call" href="tel:01110884035">اتصال</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="FB_IMG_1798516817559.jpg" alt="عجوة فاخرة من الأيوبي" />
+        <div class="card-body">
+          <h3 class="card-title">عجوة فاخرة</h3>
+          <p class="card-desc">عجوة غنية وطازجة مثالية للتحلية والمخبوزات.</p>
+          <div class="card-price">60 جنيه</div>
+          <div class="actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201110884035?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%B9%D8%AC%D9%88%D8%A9%20%D9%81%D8%A7%D8%AE%D8%B1%D8%A9%20(%D8%A7%D9%84%D8%A3%D9%8A%D9%88%D8%A8%D9%8A%20-%20%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3)%20-%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%2060%20%D8%AC%D9%86%D9%8A%D9%87">طلب واتساب</a>
+            <a class="btn btn-call" href="tel:01110884035">اتصال</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="FB_IMG_1798517038731.jpg" alt="صندوق بلح الأيوبي" />
+        <div class="card-body">
+          <h3 class="card-title">صندوق بلح مميز</h3>
+          <p class="card-desc">تعبئة مرتبة وحفظ ممتاز لجودة البلح حتى وصوله.</p>
+          <div class="card-price">60 جنيه</div>
+          <div class="actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201110884035?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%B5%D9%86%D8%AF%D9%88%D9%82%20%D8%A8%D9%84%D8%AD%20%D9%85%D9%85%D9%8A%D8%B2%20(%D8%A7%D9%84%D8%A3%D9%8A%D9%88%D8%A8%D9%8A%20-%20%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3)%20-%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%2060%20%D8%AC%D9%86%D9%8A%D9%87">طلب واتساب</a>
+            <a class="btn btn-call" href="tel:01110884035">اتصال</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="FB_IMG_1798517044973.jpg" alt="بلح رطب مرصوص" />
+        <div class="card-body">
+          <h3 class="card-title">بلح رطب مرصوص</h3>
+          <p class="card-desc">حبات متماسكة ولامعة جاهزة للطلب الفوري.</p>
+          <div class="card-price">60 جنيه</div>
+          <div class="actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201110884035?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%84%D8%AD%20%D8%B1%D8%B7%D8%A8%20%D9%85%D8%B1%D8%B5%D9%88%D8%B5%20(%D8%A7%D9%84%D8%A3%D9%8A%D9%88%D8%A8%D9%8A%20-%20%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3)%20-%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%2060%20%D8%AC%D9%86%D9%8A%D9%87">طلب واتساب</a>
+            <a class="btn btn-call" href="tel:01110884035">اتصال</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="FB_IMG_1798517087262.jpg" alt="صندوق بلح فاخر من الأيوبي" />
+        <div class="card-body">
+          <h3 class="card-title">صندوق بلح فاخر</h3>
+          <p class="card-desc">كمية مختارة بعناية بسعر ثابت 60 جنيه للطلب.</p>
+          <div class="card-price">60 جنيه</div>
+          <div class="actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201110884035?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%B5%D9%86%D8%AF%D9%88%D9%82%20%D8%A8%D9%84%D8%AD%20%D9%81%D8%A7%D8%AE%D8%B1%20(%D8%A7%D9%84%D8%A3%D9%8A%D9%88%D8%A8%D9%8A%20-%20%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3)%20-%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%2060%20%D8%AC%D9%86%D9%8A%D9%87">طلب واتساب</a>
+            <a class="btn btn-call" href="tel:01110884035">اتصال</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="order-box">
+      <h2 class="section-title">إرسال طلب سريع عبر واتساب</h2>
+      <form id="quickOrderForm">
+        <div class="form-grid">
+          <div>
+            <label for="customerName">الاسم</label>
+            <input type="text" id="customerName" placeholder="اكتب اسمك" required />
+          </div>
+          <div>
+            <label for="customerPhone">رقم الموبايل</label>
+            <input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" required />
+          </div>
+          <div>
+            <label for="productSelect">الصنف المطلوب</label>
+            <select id="productSelect">
+              <option value="بلح رطب فاخر (فرز أول)">بلح رطب فاخر (فرز أول) - 60 جنيه</option>
+              <option value="بلح رطب طازج">بلح رطب طازج - 60 جنيه</option>
+              <option value="بلح رطب مختار">بلح رطب مختار - 60 جنيه</option>
+              <option value="عجوة فاخرة">عجوة فاخرة - 60 جنيه</option>
+              <option value="صندوق بلح مميز">صندوق بلح مميز - 60 جنيه</option>
+              <option value="بلح رطب مرصوص">بلح رطب مرصوص - 60 جنيه</option>
+              <option value="صندوق بلح فاخر">صندوق بلح فاخر - 60 جنيه</option>
+            </select>
+          </div>
+          <div>
+            <label for="qtyInput">العدد</label>
+            <input type="number" id="qtyInput" min="1" value="1" required />
+          </div>
+        </div>
+        <div style="margin-bottom: 14px;">
+          <label for="notesInput">العنوان في السويس أو ملاحظات</label>
+          <textarea id="notesInput" placeholder="مثال: التوصيل في السويس - ملاحظات إضافية"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">إرسال الطلب على واتساب (01110884035)</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    الأيوبي للبلح والعجوة الفاخر - السويس • للتواصل: 01110884035
+  </footer>
+
+  <script>
+    document.getElementById("quickOrderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const product = document.getElementById("productSelect").value;
+      const qty = parseInt(document.getElementById("qtyInput").value, 10) || 1;
+      const notes = document.getElementById("notesInput").value.trim();
+      const total = qty * 60;
+
+      const msg =
+        `طلب جديد - الأيوبي للبلح والعجوة الفاخر (السويس)\n` +
+        `الاسم: ${name}\n` +
+        `الموبايل: ${phone}\n` +
+        `الصنف: ${product}\n` +
+        `العدد: ${qty}\n` +
+        `الإجمالي: ${total} جنيه` +
+        (notes ? `\nملاحظات/العنوان: ${notes}` : "");
+
+      const url = `https://wa.me/201110884035?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
